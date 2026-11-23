@@ -484,6 +484,7 @@ h1, h2, h3, p { margin-top: 0; }
 .route-cards { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 22px; margin-top: 38px; }
 .route-card { background: var(--surface); }
 .route-card-photo { height: 220px; background-position: center; background-size: cover; }
+.route-garissa .route-card-photo { background-image: linear-gradient(135deg, rgba(91,74,43,.5), rgba(91,74,43,.2)), url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80"); }
 .route-wajir .route-card-photo { background-image: url("https://ifly.co.ke/wp-content/uploads/2023/02/DJI_0043-768x432.jpg"); }
 .route-lamu .route-card-photo { background-image: linear-gradient(135deg, rgba(16,77,93,.52), rgba(16,77,93,.24)), url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"); }
 .route-mandera .route-card-photo { background-image: url("https://ifly.co.ke/wp-content/uploads/2023/02/DWvIvw2WkAIckuN-768x432.jpg"); }
@@ -587,8 +588,6 @@ h1, h2, h3, p { margin-top: 0; }
   .content-frame, .page-hero-copy { width: 88%; }
   .about-story, .wajir-intro, .wajir-schedule, .travel-index { gap: 5%; }
   .route-cards { grid-template-columns: 1fr 1fr; }
-  .route-card:last-child { grid-column: span 2; display: grid; grid-template-columns: .85fr 1.15fr; }
-  .route-card:last-child .route-card-photo { height: 100%; min-height: 280px; }
   .route-card-body > p { min-height: 0; }
   .timetable-heading { align-items: start; }
 }
@@ -611,8 +610,6 @@ h1, h2, h3, p { margin-top: 0; }
   .community-section > div:last-child > p { margin-bottom: 20px; }
   .destination-list { padding: 65px 0 72px; }
   .route-cards { grid-template-columns: 1fr; gap: 15px; }
-  .route-card:last-child { grid-column: auto; display: block; }
-  .route-card:last-child .route-card-photo { height: 220px; min-height: 0; }
   .route-card-body { padding: 22px; }
   .route-card-body > p { min-height: 0; }
   .destination-cta { padding: 58px 7%; }

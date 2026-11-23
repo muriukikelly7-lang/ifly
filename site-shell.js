@@ -50,7 +50,7 @@ if (footerSlot) {
 
 const whatsappLink = document.createElement("a");
 whatsappLink.className = "whatsapp-float";
-whatsappLink.href = "https://wa.me/254736989645?text=Hello%20iFly%2C%20I%20need%20help%20with%20booking.";
+whatsappLink.href = "https://wa.me/254735773684?text=Hello%20iFly%2C%20I%20need%20help%20with%20booking.";
 whatsappLink.target = "_blank";
 whatsappLink.rel = "noreferrer";
 whatsappLink.setAttribute("aria-label", "Message iFly on WhatsApp");

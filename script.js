@@ -22,9 +22,11 @@ const toast = document.querySelector("#toast");
 
 const routeFares = {
   "Nairobi|Wajir": 8000,
-  "Nairobi|Mandera": 15000,
-  "Nairobi|Juba": 21000,
-  "Nairobi|Mogadishu": 28600
+  "Nairobi|Garissa": 5500,
+  "Nairobi|Lamu": 7500,
+  "Nairobi|Mandera": 13200,
+  "Nairobi|Juba": 20000,
+  "Nairobi|Mogadishu": 25000
 };
 
 const seatColumns = ["A", "B", "C", "D"];
@@ -437,7 +439,7 @@ if (bookingDetailForm) {
       "Please help me complete this booking."
     ].join("\n");
 
-    const url = `https://wa.me/254736989645?text=${encodeURIComponent(whatsappMessage)}`;
+    const url = `https://wa.me/254735773684?text=${encodeURIComponent(whatsappMessage)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   });
 }
