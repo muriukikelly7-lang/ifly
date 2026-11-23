@@ -439,7 +439,7 @@ if (bookingDetailForm) {
       "Please help me complete this booking."
     ].join("\n");
 
-    const url = `https://wa.me/254735773684?text=${encodeURIComponent(whatsappMessage)}`;
+    const url = `https://wa.me/254736989645?text=${encodeURIComponent(whatsappMessage)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   });
 }
