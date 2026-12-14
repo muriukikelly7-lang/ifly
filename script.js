@@ -21,12 +21,12 @@ const mainNav = document.querySelector("#main-nav");
 const toast = document.querySelector("#toast");
 
 const routeFares = {
-  "Nairobi|Wajir": 8000,
-  "Nairobi|Garissa": 5500,
-  "Nairobi|Lamu": 7500,
-  "Nairobi|Mandera": 13200,
-  "Nairobi|Juba": 20000,
-  "Nairobi|Mogadishu": 25000
+  "Nairobi|Wajir": { amount: 11000, currency: "KES" },
+  "Nairobi|Garissa": { amount: 8000, currency: "KES" },
+  "Nairobi|Lamu": { amount: 7500, currency: "KES" },
+  "Nairobi|Mandera": { amount: 150, currency: "USD" },
+  "Nairobi|Juba": { amount: 181, currency: "USD" },
+  "Nairobi|Mogadishu": { amount: 227, currency: "USD" }
 };
 
 const seatColumns = ["A", "B", "C", "D"];
@@ -47,8 +47,10 @@ function parsePassengerCount(passengerValue) {
   return Number.isSafeInteger(passengerCount) && passengerCount > 0 ? passengerCount : 0;
 }
 
-function formatKsh(amount) {
-  return `KSH ${new Intl.NumberFormat("en-KE", { maximumFractionDigits: 0 }).format(amount)}`;
+function formatFare(amount, currency) {
+  const locale = currency === "KES" ? "en-KE" : "en-US";
+  const label = currency === "KES" ? "KSH" : currency;
+  return `${label} ${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(amount)}`;
 }
 
 function getRouteFare(from, to) {
@@ -60,7 +62,7 @@ function getRouteFare(from, to) {
   if (routeFares[directKey]) return routeFares[directKey];
   if (routeFares[reverseKey]) return routeFares[reverseKey];
 
-  return 0;
+  return null;
 }
 
 function renderPublishedRouteFares() {
@@ -68,7 +70,7 @@ function renderPublishedRouteFares() {
     const fare = getRouteFare("Nairobi", element.dataset.routeDestination);
     const prefix = element.dataset.farePrefix;
     element.textContent = fare
-      ? `${prefix ? `${prefix} ` : ""}KSH ${new Intl.NumberFormat("en-KE").format(fare)}`
+      ? `${prefix ? `${prefix} ` : ""}${formatFare(fare.amount, fare.currency)}`
       : "Contact for quote";
   });
 }
@@ -77,16 +79,17 @@ function getEstimatedFare(from, to, passengerValue, tripValue = "oneway") {
   const passengerCount = parsePassengerCount(passengerValue);
   const routeFare = getRouteFare(from, to);
   const tripLegs = tripValue === "roundtrip" ? 2 : 1;
-  const passengerFare = routeFare ? routeFare * tripLegs : 0;
+  const passengerFare = routeFare ? routeFare.amount * tripLegs : 0;
   const totalFare = passengerFare * passengerCount;
 
   return {
     passengerCount,
     routeFare,
+    currency: routeFare?.currency || "",
     tripLegs,
     totalFare,
-    formattedFare: routeFare ? formatKsh(routeFare) : "Contact for quote",
-    formattedTotalFare: routeFare ? formatKsh(totalFare) : "Contact for quote"
+    formattedFare: routeFare ? formatFare(routeFare.amount, routeFare.currency) : "Contact for quote",
+    formattedTotalFare: routeFare ? formatFare(totalFare, routeFare.currency) : "Contact for quote"
   };
 }
 
@@ -389,7 +392,7 @@ if (bookingDetailForm) {
   if (summaryDepartTime) summaryDepartTime.textContent = departTime ? `${departTime} (requested)` : "To be selected";
   if (summaryPassengers) summaryPassengers.textContent = passengers;
   if (summarySeats) summarySeats.textContent = seats.join(", ") || "Not selected";
-  if (summaryFare) summaryFare.textContent = finalFare > 0 ? `${formatKsh(finalFare)} total` : "Contact for quote";
+  if (summaryFare) summaryFare.textContent = finalFare > 0 ? `${formatFare(finalFare, fareEstimate.currency)} total` : "Contact for quote";
 
   bookingDetailForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -420,10 +423,10 @@ if (bookingDetailForm) {
       "I would like to confirm my booking:",
       `Route: ${normalizeCityName(from)} → ${normalizeCityName(to)}`,
       `Depart: ${depart} at ${departTime ? `${departTime} (requested; subject to airline confirmation)` : "a time to be confirmed"}`,
-      `Fare per passenger per journey: ${fareEstimate.routeFare > 0 ? `Ksh. ${new Intl.NumberFormat("en-KE").format(fareEstimate.routeFare)}` : "To be confirmed"}`,
+      `Fare per passenger per journey: ${fareEstimate.routeFare ? formatFare(fareEstimate.routeFare.amount, fareEstimate.routeFare.currency) : "To be confirmed"}`,
       `Journeys: ${fareEstimate.tripLegs}`,
       `Passengers: ${passengers}`,
-      `Total: ${finalFare > 0 ? `Ksh. ${new Intl.NumberFormat("en-KE").format(finalFare)}` : "To be confirmed"}`,
+      `Total: ${finalFare > 0 ? formatFare(finalFare, fareEstimate.currency) : "To be confirmed"}`,
       `Seats: ${seats.join(", ")}`,
       "Flight: To be confirmed by reservations",
       "",
@@ -438,7 +441,7 @@ if (bookingDetailForm) {
       "Please help me complete this booking."
     ].join("\n");
 
-    const url = `https://wa.me/254736989645?text=${encodeURIComponent(whatsappMessage)}`;
+    const url = `https://wa.me/254735773684?text=${encodeURIComponent(whatsappMessage)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   });
 }
