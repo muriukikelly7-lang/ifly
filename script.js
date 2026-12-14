@@ -375,7 +375,6 @@ if (bookingDetailForm) {
   const trip = params.get("trip") || "roundtrip";
   const depart = params.get("depart") || "TBD";
   const departTime = params.get("departTime") || "";
-  const departSession = departTime === "08:00" ? "Morning" : departTime === "17:00" ? "Evening" : "";
   const passengers = params.get("passengers") || "1 passenger";
   const seats = (params.get("seats") || "").split(",").filter(Boolean);
   const passengerCount = parsePassengerCount(passengers);
@@ -387,7 +386,7 @@ if (bookingDetailForm) {
 
   if (summaryRoute) summaryRoute.textContent = `${normalizeCityName(from)} → ${normalizeCityName(to)}`;
   if (summaryDepart) summaryDepart.textContent = trip === "oneway" ? `${depart} (one-way)` : `${depart}`;
-  if (summaryDepartTime) summaryDepartTime.textContent = departSession ? `${departTime} ${departSession} (requested)` : "To be selected";
+  if (summaryDepartTime) summaryDepartTime.textContent = departTime ? `${departTime} (requested)` : "To be selected";
   if (summaryPassengers) summaryPassengers.textContent = passengers;
   if (summarySeats) summarySeats.textContent = seats.join(", ") || "Not selected";
   if (summaryFare) summaryFare.textContent = finalFare > 0 ? `${formatKsh(finalFare)} total` : "Contact for quote";
@@ -420,7 +419,7 @@ if (bookingDetailForm) {
       "",
       "I would like to confirm my booking:",
       `Route: ${normalizeCityName(from)} → ${normalizeCityName(to)}`,
-      `Depart: ${depart} at ${departTime ? `${departTime}${departSession ? ` — ${departSession}` : ""} (requested; subject to airline confirmation)` : "a time to be confirmed"}`,
+      `Depart: ${depart} at ${departTime ? `${departTime} (requested; subject to airline confirmation)` : "a time to be confirmed"}`,
       `Fare per passenger per journey: ${fareEstimate.routeFare > 0 ? `Ksh. ${new Intl.NumberFormat("en-KE").format(fareEstimate.routeFare)}` : "To be confirmed"}`,
       `Journeys: ${fareEstimate.tripLegs}`,
       `Passengers: ${passengers}`,
