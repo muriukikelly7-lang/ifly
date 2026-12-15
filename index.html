@@ -41,9 +41,9 @@
             <label class="trip-select-label"><span class="visually-hidden">Trip type</span><select name="trip" aria-label="Trip type"><option value="roundtrip" selected>Roundtrip</option><option value="oneway">One-way</option></select></label>
           </div>
           <div class="booking-fields">
-            <label class="field field-place"><span>From</span><select name="from" required aria-label="Departure city"><option value="Nairobi (WIL)" selected>Nairobi (WIL)</option><option value="Garissa">Garissa</option><option value="Lamu">Lamu</option><option value="Wajir (WJR)">Wajir (WJR)</option><option value="Mandera (NDE)">Mandera (NDE)</option><option value="Juba (JUB)">Juba (JUB)</option><option value="Mogadishu (MGQ)">Mogadishu (MGQ)</option></select></label>
+            <label class="field field-place"><span>From</span><select name="from" required aria-label="Departure city"><option value="Nairobi (WIL)" selected>Nairobi (WIL)</option><option value="Garissa">Garissa</option><option value="Wajir (WJR)">Wajir (WJR)</option><option value="Mandera (NDE)">Mandera (NDE)</option><option value="Juba (JUB)">Juba (JUB)</option><option value="Mogadishu (MGQ)">Mogadishu (MGQ)</option></select></label>
             <button class="swap-button" type="button" aria-label="Swap departure and arrival">⇄</button>
-            <label class="field field-place"><span>To</span><select name="to" required aria-label="Arrival city"><option value="" disabled selected>Choose destination</option><option value="Nairobi (WIL)">Nairobi (WIL)</option><option value="Garissa">Garissa</option><option value="Lamu">Lamu</option><option value="Wajir (WJR)">Wajir (WJR)</option><option value="Mandera (NDE)">Mandera (NDE)</option><option value="Juba (JUB)">Juba (JUB)</option><option value="Mogadishu (MGQ)">Mogadishu (MGQ)</option></select></label>
+            <label class="field field-place"><span>To</span><select name="to" required aria-label="Arrival city"><option value="" disabled selected>Choose destination</option><option value="Nairobi (WIL)">Nairobi (WIL)</option><option value="Garissa">Garissa</option><option value="Wajir (WJR)">Wajir (WJR)</option><option value="Mandera (NDE)">Mandera (NDE)</option><option value="Juba (JUB)">Juba (JUB)</option><option value="Mogadishu (MGQ)">Mogadishu (MGQ)</option></select></label>
             <label class="field field-date"><span>Depart</span><input name="depart" type="date" required aria-label="Departure date"></label>
             <label class="field field-date return-field"><span>Return</span><input name="return" type="date" aria-label="Return date"></label>
             <label class="field field-guests"><span>Passengers</span><input name="passengers" type="number" min="1" step="1" value="1" required aria-label="Number of passengers"></label>
@@ -96,13 +96,8 @@
         <div class="fare-price-grid">
           <article class="fare-price-item">
             <span class="fare-destination">Garissa</span>
-            <strong class="fare-amount" data-route-destination="Garissa">KSH 8,000</strong>
+            <strong class="fare-amount" data-route-destination="Garissa">KSH 6,000</strong>
             <small>Garissa to 🇰🇪 Nairobi</small>
-          </article>
-          <article class="fare-price-item">
-            <span class="fare-destination">Lamu</span>
-            <strong class="fare-amount" data-route-destination="Lamu">KSH 7,500</strong>
-            <small>Lamu to 🇰🇪 Nairobi</small>
           </article>
           <article class="fare-price-item">
             <span class="fare-destination">Wajir</span>
@@ -111,17 +106,17 @@
           </article>
           <article class="fare-price-item">
             <span class="fare-destination">Mandera</span>
-            <strong class="fare-amount" data-route-destination="Mandera">USD 150</strong>
+            <strong class="fare-amount" data-route-destination="Mandera">KSH 13,000</strong>
             <small>Mandera to 🇰🇪 Nairobi</small>
           </article>
           <article class="fare-price-item">
             <span class="fare-destination">Juba</span>
-            <strong class="fare-amount" data-route-destination="Juba">USD 181</strong>
+            <strong class="fare-amount" data-route-destination="Juba">KSH 20,000</strong>
             <small>Juba to 🇸🇸 Nairobi</small>
           </article>
           <article class="fare-price-item">
             <span class="fare-destination">Mogadishu</span>
-            <strong class="fare-amount" data-route-destination="Mogadishu">USD 227</strong>
+            <strong class="fare-amount" data-route-destination="Mogadishu">USD 181</strong>
             <small>Mogadishu to 🇸🇴 Nairobi</small>
           </article>
         </div>

@@ -22,11 +22,10 @@ const toast = document.querySelector("#toast");
 
 const routeFares = {
   "Nairobi|Wajir": { amount: 11000, currency: "KES" },
-  "Nairobi|Garissa": { amount: 8000, currency: "KES" },
-  "Nairobi|Lamu": { amount: 7500, currency: "KES" },
-  "Nairobi|Mandera": { amount: 150, currency: "USD" },
-  "Nairobi|Juba": { amount: 181, currency: "USD" },
-  "Nairobi|Mogadishu": { amount: 227, currency: "USD" }
+  "Nairobi|Garissa": { amount: 6000, currency: "KES" },
+  "Nairobi|Mandera": { amount: 13000, currency: "KES" },
+  "Nairobi|Juba": { amount: 20000, currency: "KES" },
+  "Nairobi|Mogadishu": { amount: 181, currency: "USD" }
 };
 
 const seatColumns = ["A", "B", "C", "D"];
